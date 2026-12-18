@@ -14,7 +14,7 @@ npm run dev
 Mở http://127.0.0.1:5173. Không cần .env cho demo. Trên terminal thứ hai tại root chạy
 
 ```sh
-npx playwright install chromium
+npx playwright install --no-shell chromium
 npm run typecheck && npm run lint && npm test && npm run build && npx playwright test
 ```
 

@@ -27,4 +27,4 @@ Kết quả F03 đạt trong suite 29 Vitest.
 - Trích prompt gốc “Console error inspection.”
 - Đầu ra sai `arguments:devtools?{types:['error']}:{}` khi gọi list_console_messages. Lần chạy bridge đầu thất bại. Khi in chẩn đoán cục bộ nhận `Input validation error: Invalid arguments for tool list_console_messages: pageId: Invalid input: expected number, received undefined`.
 - Đã dựa trên giả định tool tự chọn tab. Với chrome-devtools-mcp 1.17.0 cần gọi list_pages, tìm dòng đúng URL cố định, kiểm tra số nguyên rồi truyền pageId. Không in nội dung console thô.
-- Regression npm run qa trên vite preview đọc được snapshot và console, errors bằng 0. Lần probe Vite dev trước đó ghi 2 lỗi khi chặn WebSocket, không quy kết đó là lỗi production. Commit sửa thuộc feat ex-2.2.
+- Regression npm run qa trên vite preview đọc được snapshot và console, errors bằng 0. Lần probe Vite dev trước đó ghi 2 lỗi khi chặn WebSocket, không quy kết đó là lỗi production. Commit sửa thuộc feat ex-2.2 244c400.

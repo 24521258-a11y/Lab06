@@ -9,3 +9,7 @@
 - 1.2 Typecheck, ESLint, Vitest, build và Playwright đã chạy. Xem docs/ex-1.2.md.
 - 2.1 Typecheck, ESLint, Vitest, build và Playwright đã chạy. Xem docs/ex-2.1.md.
 - 2.2 Typecheck, ESLint, Vitest, build và Playwright đã chạy. Xem docs/ex-2.2.md.
+- 3.1 Node 24.21.0 macOS arm64, npm install và npm ci với --prefer-offline thành công, lock không đổi. npm ls --depth=0 hợp lệ. npm audit báo hai mục critical liên quan driver MongoDB, xem README và commit 69dc648.
+- tsc --noEmit và ESLint exit 0, Vitest 34/34 trên 7 tệp. Hai tool stdio quét 34 tệp không có finding ở phạm vi mặc định. Vite 8.3.8 build đạt 826 ms, cảnh báo use client từ Lucide. Playwright 1.66.1 với Chromium 1260 đạt 6/6 trong 12.2 giây. Đã cài full Chromium và FFmpeg, dừng tải headless shell thừa, xác nhận install --no-shell chromium exit 0.
+- Ảnh giao diện chụp browser thật. Ảnh API, MCP, QA, test và Git hiển thị lại output thật của lệnh bằng Playwright, chuẩn hóa đường dẫn local. Không phải ảnh terminal hay bằng chứng đã dùng cloud. GitHub Actions cần tra sau push.
+- 3.1 Typecheck, ESLint, Vitest, build và Playwright đã chạy. Xem docs/ex-3.1.md.
