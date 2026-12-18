@@ -1,3 +1,6 @@
+import { auth } from "../lib/auth";
+import { Sign } from "../../../../packages/shared/media";
+import { publish } from "../lib/upload";
 import { useState, useId } from "react";
 import {
   Heart,
@@ -136,52 +139,96 @@ export function PostStream({ posts }: { posts: Post[] }) {
     </section>
   );
 }
-export function EvidenceUploadForm() {
+export function EvidenceUploadForm({ insert }: { insert: (p: Post) => void }) {
   const id = useId();
+  const [busy, setBusy] = useState(false);
+  const [filename, name] = useState("");
+  const [progress, report] = useState(0);
+  const [success, done] = useState(false);
   const [notice, say] = useState("");
   return (
     <aside>
       <h2>Đăng ảnh trận đấu</h2>
       <form
-        onSubmit={(e) => {
+        onSubmit={async (e) => {
           e.preventDefault();
-          const file = new FormData(e.currentTarget).get("media");
-          say(
-            file instanceof File && file.size
-              ? "Demo · Chưa kết nối lưu trữ."
-              : "Hãy chọn ảnh.",
-          );
+          if (busy) return;
+          const form = e.currentTarget;
+          const data = new FormData(form),
+            file = data.get("media"),
+            caption = String(data.get("caption") ?? "").trim();
+          done(false);
+          if (
+            !(file instanceof File) ||
+            !Sign.safeParse({ size: file.size, mimeType: file.type }).success
+          )
+            return say("Chọn ảnh JPEG, PNG hoặc WebP từ 1 byte đến 5 MB.");
+          if (!caption) return say("Nhập chú thích.");
+          if (!live || !auth)
+            return say("Demo · Chưa kết nối dịch vụ đăng bài.");
+          if (!auth.currentUser) return say("Vui lòng đăng nhập.");
+          setBusy(true);
+          report(0);
+          say("");
+          try {
+            const post = await publish(
+              await auth.currentUser.getIdToken(),
+              file,
+              caption,
+              report,
+            );
+            insert(post);
+            form.reset();
+            name("");
+            done(true);
+            say("Đã đăng bài.");
+          } catch {
+            say(
+              "Chưa xác nhận được bài đăng. Kiểm tra bảng tin trước khi thử lại.",
+            );
+          } finally {
+            setBusy(false);
+          }
         }}
       >
         <label className="drop" htmlFor={id}>
           <ImagePlus />
-          <b>Chọn ảnh</b>
+          <b>{filename || "Chọn ảnh"}</b>
           <small>JPEG, PNG, WebP · Tối đa 5 MB</small>
           <input
             id={id}
             type="file"
+            disabled={busy}
+            onChange={(e) => {
+              name(e.target.files?.[0]?.name ?? "");
+              say("");
+            }}
             name="media"
             accept="image/jpeg,image/png,image/webp"
           />
         </label>
         <label htmlFor={id + "c"}>Chú thích</label>
         <textarea
+          disabled={busy}
           name="caption"
           id={id + "c"}
           maxLength={500}
           rows={3}
           placeholder="Điều gì xảy ra trong trận?"
         />
-        <button className="primary">
+        {busy && (
+          <progress aria-label="Đã tải lên" value={progress} max={100} />
+        )}
+        <button disabled={busy} className="primary">
           Đăng bài <ArrowUpRight size={18} />
         </button>
-        {notice && <p role="alert">{notice}</p>}
+        {notice && <p role={success ? "status" : "alert"}>{notice}</p>}
       </form>
     </aside>
   );
 }
 export function Feed() {
-  const { posts, error } = useSocialFeed(demo);
+  const { posts, error, insert } = useSocialFeed(demo);
   return (
     <>
       <h1>Nhật ký thi đấu</h1>
@@ -193,7 +240,7 @@ export function Feed() {
       {error && <p role="alert">{error}</p>}
       <div className="layout">
         <PostStream posts={posts} />
-        <EvidenceUploadForm />
+        <EvidenceUploadForm insert={insert} />
       </div>
     </>
   );

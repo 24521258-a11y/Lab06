@@ -6,3 +6,4 @@
 - 0.1 Typecheck, ESLint, Vitest, build và Playwright đã chạy. Xem docs/ex-0.1.md.
 - 0.2 Typecheck, ESLint, Vitest, build và Playwright đã chạy. Xem docs/ex-0.2.md.
 - 1.1 Typecheck, ESLint, Vitest, build và Playwright đã chạy. Xem docs/ex-1.1.md.
+- 1.2 Typecheck, ESLint, Vitest, build và Playwright đã chạy. Xem docs/ex-1.2.md.
