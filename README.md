@@ -30,3 +30,17 @@ Chạy QA qua `npm run build && npm run preview` rồi `npm run qa` ở terminal
 
 ### Lưu ý bảo mật MongoDB
 Chỉ dùng URI chuẩn mongodb:// với danh sách host tin cậy, ví dụ mongodb://127.0.0.1:27017/lab06 cho DB local. Không dùng SRV, timeoutMS, authMechanism hoặc authMechanismProperties. npm audit vẫn đánh dấu 2 mục critical ở mongodb 6.20.0 và mongoose 8.24.15. Đã giới hạn cấu hình theo [SRV](https://github.com/advisories/GHSA-qmhq-mh7j-xr7c), [timeout](https://github.com/advisories/GHSA-77w5-j825-v4qm), [OIDC](https://github.com/advisories/GHSA-c5cf-gf4q-92vj). Không có callback OIDC trong ứng dụng. Đây là biện pháp giảm rủi ro cho lab. Trước triển khai production cần nâng cấp và kiểm thử lại driver ở phiên bản đã vá. Không tự nâng major vì đề yêu cầu Mongoose 8.
+
+## Bản đồ tám Exercise
+|Nhánh|Nội dung|
+|---|---|
+|[ex-0.1](https://github.com/24521258-a11y/Lab06/tree/ex-0.1)|[Auth, dialog và strict](docs/ex-0.1.md)|
+|[ex-0.2](https://github.com/24521258-a11y/Lab06/tree/ex-0.2)|[Sprint 1, feed delta](docs/ex-0.2.md)|
+|[ex-1.1](https://github.com/24521258-a11y/Lab06/tree/ex-1.1)|[S3 và CORS](docs/ex-1.1.md)|
+|[ex-1.2](https://github.com/24521258-a11y/Lab06/tree/ex-1.2)|[Sprint 2, API và upload](docs/ex-1.2.md)|
+|[ex-2.1](https://github.com/24521258-a11y/Lab06/tree/ex-2.1)|[MCP v2](docs/ex-2.1.md)|
+|[ex-2.2](https://github.com/24521258-a11y/Lab06/tree/ex-2.2)|[Sprint 3, QA giới hạn](docs/ex-2.2.md)|
+|[ex-3.1](https://github.com/24521258-a11y/Lab06/tree/ex-3.1)|[GitHub Actions](docs/ex-3.1.md)|
+|[ex-3.2](https://github.com/24521258-a11y/Lab06/tree/ex-3.2)|[Năng lực nghề nghiệp](docs/ex-3.2.md) và [33 câu bảo vệ](docs/DEFENSE_QA.md)|
+
+Xem [ảnh thật và output kiểm thử](docs/screenshots/), [lỗi AI](AI_FAILURE_AUDIT.md), [phân rã nhiệm vụ](TASK_DECOMPOSITION.md) và [tệp cần thiết](GO_PRODUCT_FILES.md). Dùng SHOTS=1 npx playwright test để chụp lại ảnh UI. Tắt server dev trước khi chạy E2E. Thiết lập live có thể thay đổi nội dung trang, nên chạy test từ clone sạch không có .env.

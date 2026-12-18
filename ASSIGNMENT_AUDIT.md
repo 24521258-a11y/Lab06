@@ -27,3 +27,8 @@ Số trang theo PDF. Diễn giải yêu cầu theo ngữ nghĩa vì một số t
 |22|9,30|Verify bằng toggle|INCOMPLETE_REQUIREMENT|Không xác minh chứng cứ|State chỉ có trong trình duyệt|Ghi nhãn demo, moderator cần quyền server|Mẫu useState slide 30|
 |23|2,34|React và Bearer|PREVIOUSLY_LEARNED|Độ sâu khác nhau|Lab05 đã mount và xác thực chat|Kế thừa, thêm strict và schema|[Lab05](https://github.com/24521258-a11y/Lab05/blob/ex-2.2/server/src/chat/router.js)|
 |24|5,19–21,30–32,36–46|Bài nhà và capstone|ADVANCED_NOT_REQUIRED|Ngoài 8 bài|Không cần queue offline, polyglot, cluster, Sentry, tracker, Pulse|Chỉ đọc đối chiếu|Phạm vi đề nghị mục 2|
+
+### Kết quả đối chiếu sau khi cài
+- 15,16. Đã gọi stdio SDK v2.6.0. AI 7.1.14 có isStepCount và needsApproval tại tool. Không dùng object toolApproval trong config. MockLanguageModelV3 đã ép vòng lặp dừng ở 15.
+- 17. Type declaration Playwright 1.66.1 không còn thuộc tính accessibility của Page. locator.ariaSnapshot chạy trên feed. DevTools MCP 1.17.0 yêu cầu pageId.
+- 21. Xem [đối chiếu từng số](docs/ex-3.2.md). Hai số 69,3% và 19% có ngữ cảnh đo khác cách diễn giải trên slide.
