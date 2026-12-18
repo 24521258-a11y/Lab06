@@ -44,3 +44,5 @@ Chỉ dùng URI chuẩn mongodb:// với danh sách host tin cậy, ví dụ mon
 |[ex-3.2](https://github.com/24521258-a11y/Lab06/tree/ex-3.2)|[Năng lực nghề nghiệp](docs/ex-3.2.md) và [33 câu bảo vệ](docs/DEFENSE_QA.md)|
 
 Xem [ảnh thật và output kiểm thử](docs/screenshots/), [lỗi AI](AI_FAILURE_AUDIT.md), [phân rã nhiệm vụ](TASK_DECOMPOSITION.md) và [tệp cần thiết](GO_PRODUCT_FILES.md). Dùng SHOTS=1 npx playwright test để chụp lại ảnh UI. Tắt server dev trước khi chạy E2E. Thiết lập live có thể thay đổi nội dung trang, nên chạy test từ clone sạch không có .env.
+
+[Báo cáo tổng hợp tám Exercise và minh chứng](docs/REPORT.md)

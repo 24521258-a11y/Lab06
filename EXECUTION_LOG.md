@@ -16,3 +16,4 @@
 - GitHub Actions ex-3.1 42ad8d0, [run 50251843372](https://github.com/24521258-a11y/Lab06/actions/runs/50251843372), job 154988849906 success. Từng bước chạy xong trên Ubuntu, kể cả cài Chromium và E2E. Ảnh ex-3.1-actions hiển thị dữ liệu từ API.
 - Git history chỉ có .env.example trong nhóm env/key/pem đã tra. Bundle demo không khớp AWS_SECRET_ACCESS_KEY, GOOGLE_APPLICATION_CREDENTIALS, PUSHER_SECRET, BEGIN PRIVATE KEY hoặc MONGO_URI. Đây là kiểm tra theo mẫu, không bảo đảm phát hiện mọi dạng bí mật.
 - 3.2 Kiểm tra 17 tài liệu Markdown, đủ 8 file bài, 33 câu trả lời và liên kết nội bộ hợp lệ. Chạy lại typecheck, lint, 34/34 Vitest, build, 6/6 Playwright (5,7 giây), hai scanner không có finding trên 34 file. Không tuyên bố WCAG đầy đủ hoặc chạy live LLM.
+- 3.2 Typecheck, ESLint, Vitest, build và Playwright đã chạy. Xem docs/ex-3.2.md.
