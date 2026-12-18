@@ -80,3 +80,15 @@ it("rejects forged origin, ownership, missing object and expiry", async () => {
     .send(body)
     .expect(500, { error: "Service failure" });
 });
+import { supportedUri } from "../../apps/api/src/database";
+it("blocks unsupported MongoDB driver configurations", () => {
+  const db = "mongodb://127.0.0.1/lab06";
+  expect(supportedUri(db)).toBe(true);
+  expect(supportedUri("mongodb+srv://example.org/db")).toBe(false);
+  for (const arg of [
+    "TIMEOUTMS=1",
+    "authMechanism=MONGODB-OIDC",
+    "timeout%4DS=5",
+  ])
+    expect(supportedUri(db + "?tls=true&" + arg)).toBe(false);
+});

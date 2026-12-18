@@ -1,3 +1,4 @@
+import { supportedUri } from "./database";
 import mongoose, { Schema, model } from "mongoose";
 import { initializeApp } from "firebase-admin/app";
 import { getAuth } from "firebase-admin/auth";
@@ -11,7 +12,7 @@ import { PostSchema } from "../../../packages/shared/post";
 const required = z.string().trim().min(1);
 const env = z
   .object({
-    MONGO_URI: required,
+    MONGO_URI: required.refine(supportedUri),
     S3_BUCKET: required,
     AWS_REGION: required,
     CDN_BASE_URL: z.url({ protocol: /^https$/ }),
