@@ -1,0 +1,5 @@
+// SYNTHETIC TEST FIXTURE
+const apiKey = "SYNTHETIC_TEST_ONLY";
+<div onClick={run}>Open</div>;
+<button><Icon /></button>;
+<button onClick={toggleLike}>Like</button>;

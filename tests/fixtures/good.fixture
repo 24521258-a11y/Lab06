@@ -1,0 +1,1 @@
+<button aria-label="Like" aria-pressed={liked} onClick={toggleLike}><Heart/></button>

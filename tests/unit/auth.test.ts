@@ -6,6 +6,6 @@ it("checks email and stronger registration password", () => {
   expect(registration.safeParse(login).success).toBe(false);
   expect(credentials.safeParse({ ...login, email: "x" }).success).toBe(false);
   expect(
-    registration.safeParse({ ...login, password: "12345678" }).success,
+    registration.safeParse({ ...login, password: "x".repeat(8) }).success,
   ).toBe(true);
 });

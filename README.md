@@ -22,3 +22,6 @@ npm run typecheck && npm run lint && npm test && npm run build && npx playwright
 1. Xem [Firebase](docs/ex-0.1.md) và [S3, IAM, CORS](docs/ex-1.1.md). Tạo apps/web/.env riêng chỉ chứa các dòng VITE_ ở đầu .env.example, điền cấu hình web và đặt VITE_LIVE_FEED=true. Không đưa phần server vào thư mục web.
 2. Tạo .env tại root chỉ với các biến server cần dùng. MONGO_URI trỏ tới DB riêng cho lab. GOOGLE_APPLICATION_CREDENTIALS trỏ tới tệp ADC bên ngoài repo cùng Firebase project. Dùng profile AWS hoặc role với region, bucket và CDN đã cấu hình. Bỏ hẳn biến tùy chọn chưa dùng. Nếu bật realtime, điền đủ Pusher server và public key, cluster tương ứng. Channel posts công khai.
 3. Chạy npm run api tại root, npm run dev ở terminal khác. Vite chuyển /api đến 127.0.0.1 cổng 3000. GET /api/v2/posts công khai. Hai POST yêu cầu Bearer ID token. Không có seed tự động. Kiểm tra bằng ảnh thử vô hại, không đăng thông tin cá nhân.
+
+## Audit
+Chạy `npm run scan` ở root. [Hướng dẫn stdio và fixture](docs/ex-2.1.md) phân biệt lỗi tool và finding. Xem [luồng API](docs/ex-1.2.md) và [delta](docs/ex-0.2.md).
