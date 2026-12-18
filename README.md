@@ -1,5 +1,5 @@
 # Lab06 · 24521258 · UIT
-Bảng tin phân tích trận đấu giả lập. Phạm vi gồm tám Exercise và ba Sprint trên các nhánh kế thừa. Xem [WBS](WBS.md) và [audit đề](ASSIGNMENT_AUDIT.md).
+Bảng tin phân tích trận đấu giả lập. Phạm vi gồm tám Exercise và ba Sprint trên các nhánh kế thừa. Xem [WBS](WBS.md).
 
 ## Chạy demo trên macOS arm64
 Dùng Terminal native (uname -m hiện arm64), cài Node.js 24 LTS arm64 kèm npm. Từ thư mục cha chạy
@@ -43,4 +43,4 @@ Chỉ dùng URI chuẩn mongodb:// với danh sách host tin cậy, ví dụ mon
 |[ex-3.1](https://github.com/24521258-a11y/Lab06/tree/ex-3.1)|[GitHub Actions](docs/ex-3.1.md)|
 |[ex-3.2](https://github.com/24521258-a11y/Lab06/tree/ex-3.2)|[Năng lực nghề nghiệp](docs/ex-3.2.md)|
 
-Xem [lỗi AI](AI_FAILURE_AUDIT.md), [phân rã nhiệm vụ](TASK_DECOMPOSITION.md) và [tệp cần thiết](GO_PRODUCT_FILES.md). Thiết lập live có thể thay đổi nội dung trang, nên chạy test từ clone sạch không có .env.
+Xem [lỗi AI](AI_FAILURE_AUDIT.md) và [phân rã nhiệm vụ](TASK_DECOMPOSITION.md). Thiết lập live có thể thay đổi nội dung trang, nên chạy test từ clone sạch không có .env.
