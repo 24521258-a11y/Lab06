@@ -8,4 +8,4 @@ Chạy npm run build rồi npm run preview. Từ terminal thứ hai chạy npm r
 
 Lượt local với Chrome trả 38 dòng ARIA, 69 dòng MCP, 0 nút không tên trên demo, 0 lỗi console quan sát được. Có ba finding JSX ở fixture. Lượt không TTY trả rejected sau hai bước, không phải quyết định của người dùng thật.
 
-Đạt 34 Vitest và 6 E2E sau khi tách kiểm tra đóng browser vào suite Playwright để có thể chạy Vitest trước khi cài browser ở CI. Typecheck, lint và build đạt. Audit dependency và biện pháp giảm rủi ro Mongoose xem README.
+Đạt 34 Vitest và 6 E2E sau khi tách kiểm tra đóng browser vào suite Playwright để có thể chạy Vitest trước khi cài browser ở CI. Typecheck, lint và build đạt. Xem các giới hạn cấu hình MongoDB trong [database.ts](../apps/api/src/database.ts).
