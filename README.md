@@ -25,3 +25,8 @@ npm run typecheck && npm run lint && npm test && npm run build && npx playwright
 
 ## Audit
 Chạy `npm run scan` ở root. [Hướng dẫn stdio và fixture](docs/ex-2.1.md) phân biệt lỗi tool và finding. Xem [luồng API](docs/ex-1.2.md) và [delta](docs/ex-0.2.md).
+
+Chạy QA qua `npm run build && npm run preview` rồi `npm run qa` ở terminal khác, không cần model key. Dùng bản demo. [Giới hạn và phê duyệt](docs/ex-2.2.md). Không gõ APPROVE nếu chỉ muốn xem đề xuất. Nếu dùng Chrome sẵn có thay cho Chromium tải về trên Mac, đặt LOCAL_CHROME=1 trước lệnh Playwright hoặc QA.
+
+### Lưu ý bảo mật MongoDB
+Chỉ dùng URI chuẩn mongodb:// với danh sách host tin cậy, ví dụ mongodb://127.0.0.1:27017/lab06 cho DB local. Không dùng SRV, timeoutMS, authMechanism hoặc authMechanismProperties. npm audit vẫn đánh dấu 2 mục critical ở mongodb 6.20.0 và mongoose 8.24.15. Đã giới hạn cấu hình theo [SRV](https://github.com/advisories/GHSA-qmhq-mh7j-xr7c), [timeout](https://github.com/advisories/GHSA-77w5-j825-v4qm), [OIDC](https://github.com/advisories/GHSA-c5cf-gf4q-92vj). Không có callback OIDC trong ứng dụng. Đây là biện pháp giảm rủi ro cho lab. Trước triển khai production cần nâng cấp và kiểm thử lại driver ở phiên bản đã vá. Không tự nâng major vì đề yêu cầu Mongoose 8.

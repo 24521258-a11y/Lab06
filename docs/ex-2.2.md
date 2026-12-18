@@ -1,0 +1,11 @@
+# 2.2 · Sprint 3
+Chạy npm run build rồi npm run preview. Từ terminal thứ hai chạy npm run qa. Nếu dùng Google Chrome cài sẵn trên macOS, chạy LOCAL_CHROME=1 npm run qa. Dùng build demo không có cấu hình live. Không mở tab cá nhân. Tool chỉ truy cập http://127.0.0.1:4173/ trong profile tạm. Browser chặn WebSocket, service worker, redirect, request ngoài origin, /api và phương thức khác GET. CDP chỉ dùng cổng loopback tạm. Đóng client, context và xóa profile trong finally.
+
+- Playwright Test chạy kịch bản có assertion. [Playwright MCP](https://github.com/microsoft/playwright-mcp) cho client gọi browser_snapshot. Chỉ host có quyền chọn tool và endpoint. [DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) lấy ID tab và list_console_messages, tắt usage statistics và CrUX. Listener Playwright theo dõi từ trước navigation vì DevTools kết nối sau. Không thu trace INP hay LCP.
+- Playwright 1.66.1 có locator.ariaSnapshot, không dùng page.accessibility.snapshot cũ. Tìm nút không tên bằng role và kiểm tra thêm fixture lỗi. Snapshot không chứng nhận WCAG.
+- [AI SDK](https://ai-sdk.dev/docs/reference/ai-sdk-core/tool-loop-agent) 7.1.14 có isStepCount. Chọn 15 theo slide 27,33, nằm dưới 20 ở slide 14. Tool có needsApproval, không có executor ghi đĩa. Host chỉ đưa báo cáo có cấu trúc vào tool đọc. Không dùng đối tượng toolApproval của slide. Test provider MockLanguageModelV3 quyết định chuỗi lời gọi cố định, không có suy luận LLM live.
+- Inspect chạy scan và browser thật. Detect phân biệt finding fixture và ứng dụng. Analyze xác định icon thiếu tên. Propose đề xuất diff tĩnh cho đúng fixture. Human approval yêu cầu nhập APPROVE trên TTY sau khi xem diff. Mặc định từ chối. Chỉ tạo mới qa-review.diff bằng wx, không áp vào source. Verify so nội dung nếu đã lưu rồi quét lại fixture để bảo đảm nguyên trạng. Không có shell, đường dẫn hoặc URL do model chọn.
+
+Lượt local với Chrome trả 38 dòng ARIA, 69 dòng MCP, 0 nút không tên trên demo, 0 lỗi console quan sát được. Có ba finding JSX ở fixture. Lượt không TTY trả rejected sau hai bước, không phải quyết định của người dùng thật. Xem ex-2.2-qa.png.
+
+Đạt 34 Vitest và 6 E2E sau khi tách kiểm tra đóng browser vào suite Playwright để có thể chạy Vitest trước khi cài browser ở CI. Typecheck, lint và build đạt. Audit dependency và biện pháp giảm rủi ro Mongoose xem README.

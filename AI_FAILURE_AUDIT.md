@@ -20,5 +20,11 @@ Chỉ ghi lỗi tái hiện từ mã sinh trong phiên, kèm trích yêu cầu g
 (?:api[_-]?key|secret(?:accesskey)?|token|password|private[_-]?key)["']?\s*[:=]\s*["'`][^"'`]{8,}["'`]
 ```
 - Chạy npm run scan trả credential-risk ở Account.tsx:103. Biểu thức khớp phần cuối new-password trong toán tử ba ngôi của autoComplete rồi coi current-password là secret. Có thêm cảnh báo hợp lý tại auth.test.ts:9 cho mật khẩu thử dạng literal.
-- Bổ sung điều kiện biên trái để loại hậu tố có dấu gạch ngang. Tạo chuỗi theo độ dài cho test đăng ký. Vẫn dùng fixture marker riêng để xác nhận phát hiện thật. Quét lại 28 tệp không còn finding. Regression ở tests/unit/mcp.test.ts kiểm tra cả Account và bad.fixture. Commit sửa thuộc feat ex-2.1.
+- Bổ sung điều kiện biên trái để loại hậu tố có dấu gạch ngang. Tạo chuỗi theo độ dài cho test đăng ký. Vẫn dùng fixture marker riêng để xác nhận phát hiện thật. Quét lại 28 tệp không còn finding. Regression ở tests/unit/mcp.test.ts kiểm tra cả Account và bad.fixture. Commit sửa thuộc feat ex-2.1 acbd93a.
 Kết quả F03 đạt trong suite 29 Vitest.
+
+## F04 · 2026-12-18 · 2.2
+- Trích prompt gốc “Console error inspection.”
+- Đầu ra sai `arguments:devtools?{types:['error']}:{}` khi gọi list_console_messages. Lần chạy bridge đầu thất bại. Khi in chẩn đoán cục bộ nhận `Input validation error: Invalid arguments for tool list_console_messages: pageId: Invalid input: expected number, received undefined`.
+- Đã dựa trên giả định tool tự chọn tab. Với chrome-devtools-mcp 1.17.0 cần gọi list_pages, tìm dòng đúng URL cố định, kiểm tra số nguyên rồi truyền pageId. Không in nội dung console thô.
+- Regression npm run qa trên vite preview đọc được snapshot và console, errors bằng 0. Lần probe Vite dev trước đó ghi 2 lỗi khi chặn WebSocket, không quy kết đó là lỗi production. Commit sửa thuộc feat ex-2.2.
