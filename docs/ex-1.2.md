@@ -5,4 +5,4 @@ Client đọc File từ FormData, XHR PUT gốc với tiến độ thật, timeo
 
 Xem [Express 5](https://expressjs.com/en/guide/error-handling.html), [Admin SDK](https://firebase.google.com/docs/auth/admin/verify-id-tokens). tests/unit/api.test.ts thay các dịch vụ bằng adapter. tests/unit/upload.test.ts dùng Response thật với HTTP giả lập. tests/e2e/upload.spec.ts bắt PUT trong browser. Không suy ra dịch vụ ngoài hay CORS thật đã chạy.
 
-Đạt typecheck, lint, build, 21 Vitest và 5 E2E Chrome. Supertest trả 200, 401 và 400 như ảnh ex-1.2-api. Browser gửi đúng 3 byte fixture và mở lại nút sau 503. Chưa dùng tài khoản cloud hoặc Mongo thật.
+Đạt typecheck, lint, build, 21 Vitest và 5 E2E Chrome. Supertest trả 200, 401 và 400. Browser gửi đúng 3 byte fixture và mở lại nút sau 503. Chưa dùng tài khoản cloud hoặc Mongo thật.

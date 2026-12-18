@@ -6,6 +6,6 @@ Chạy npm run build rồi npm run preview. Từ terminal thứ hai chạy npm r
 - [AI SDK](https://ai-sdk.dev/docs/reference/ai-sdk-core/tool-loop-agent) 7.1.14 có isStepCount. Chọn 15 theo slide 27,33, nằm dưới 20 ở slide 14. Tool có needsApproval, không có executor ghi đĩa. Host chỉ đưa báo cáo có cấu trúc vào tool đọc. Không dùng đối tượng toolApproval của slide. Test provider MockLanguageModelV3 quyết định chuỗi lời gọi cố định, không có suy luận LLM live.
 - Inspect chạy scan và browser thật. Detect phân biệt finding fixture và ứng dụng. Analyze xác định icon thiếu tên. Propose đề xuất diff tĩnh cho đúng fixture. Human approval yêu cầu nhập APPROVE trên TTY sau khi xem diff. Mặc định từ chối. Chỉ tạo mới qa-review.diff bằng wx, không áp vào source. Verify so nội dung nếu đã lưu rồi quét lại fixture để bảo đảm nguyên trạng. Không có shell, đường dẫn hoặc URL do model chọn.
 
-Lượt local với Chrome trả 38 dòng ARIA, 69 dòng MCP, 0 nút không tên trên demo, 0 lỗi console quan sát được. Có ba finding JSX ở fixture. Lượt không TTY trả rejected sau hai bước, không phải quyết định của người dùng thật. Xem ex-2.2-qa.png.
+Lượt local với Chrome trả 38 dòng ARIA, 69 dòng MCP, 0 nút không tên trên demo, 0 lỗi console quan sát được. Có ba finding JSX ở fixture. Lượt không TTY trả rejected sau hai bước, không phải quyết định của người dùng thật.
 
 Đạt 34 Vitest và 6 E2E sau khi tách kiểm tra đóng browser vào suite Playwright để có thể chạy Vitest trước khi cài browser ở CI. Typecheck, lint và build đạt. Audit dependency và biện pháp giảm rủi ro Mongoose xem README.

@@ -7,4 +7,4 @@ Nguồn được liệt kê từ root module, chỉ JS/TS, .env.example và fixt
 
 Regex có thể bỏ sót mã hóa hoặc chuỗi ghép. AST chỉ xét JSX nội tại và heuristic của toggle, biểu thức có thể rỗng khi render. Không đánh giá được mọi accessible name, contrast hay thứ tự focus.
 
-Đạt 29 Vitest, 5 Playwright, strict, lint, build. Stdio phát hiện đúng 4 finding tại dòng 2–5, không in giá trị marker. Ảnh ex-2.1-mcp hiển thị stdout của client.
+Đạt 29 Vitest, 5 Playwright, strict, lint, build. Stdio phát hiện đúng 4 finding tại dòng 2–5, không in giá trị marker.

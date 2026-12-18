@@ -4,7 +4,7 @@
 - Viết hàm ngắn, đặt tên theo trách nhiệm, kiểm tra unknown trước khi dùng, cleanup effect, giữ button dùng được bằng phím. Không dùng any, ReactDOM.render, form-data phía web, gridfs-stream, callback Mongoose kiểu cũ hoặc log token.
 - Server quyết định UID và key. Chỉ cấu hình public dùng VITE_. Không đưa secret, URL đã ký, ảnh riêng tư vào Git hoặc prompt. Không tin dữ liệu từ DOM, LLM, Pusher hay client.
 - MCP chỉ đọc source cho phép, không shell, không đi theo symlink, không URL tùy ý. Trước ghi file phải trình diff và chờ người duyệt rõ ràng, mặc định từ chối. Không dùng phản hồi của model làm approval.
-- Nhánh ex-X.Y kế thừa nhánh trước. Commit feat(ex-X.Y), ci(ex-X.Y), docs(ex-X.Y). PR nêu thay đổi, rủi ro, test, ảnh demo và giới hạn. Không force push, không sửa Lab05.
+- Nhánh ex-X.Y kế thừa nhánh trước. Commit feat(ex-X.Y), ci(ex-X.Y), docs(ex-X.Y). PR nêu thay đổi, rủi ro, test và giới hạn. Không force push, không sửa Lab05.
 - Hoàn tất khi đã kiểm tra diff và secret, cập nhật docs/ex-X.Y.md, ghi lỗi thật vào AI_FAILURE_AUDIT, chạy npm run typecheck, npm run lint, npm test, npm run build và npx playwright test. Báo riêng các dịch vụ chưa chạy thật.
 
 ## Gate cho main và nhánh bài

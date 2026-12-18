@@ -1,5 +1,5 @@
 # Đối chiếu Lab 6 Web.pdf • 46 trang • 18/12/2026
-Số trang theo PDF. Diễn giải yêu cầu theo ngữ nghĩa vì một số toán tử trong văn bản trích xuất bị thay glyph. Phạm vi do sinh viên chọn ưu tiên hơn các phần bài tập về nhà. Bằng chứng chạy nằm trong EXECUTION_LOG và docs từng bài.
+Số trang theo PDF. Diễn giải yêu cầu theo ngữ nghĩa vì một số toán tử trong văn bản trích xuất bị thay glyph. Phạm vi do sinh viên chọn ưu tiên hơn các phần bài tập về nhà.
 
 | ID | Slide | Original requirement | Classification | Identified issue | Explanation | Proposed solution | Evidence |
 |---|---|---|---|---|---|---|---|

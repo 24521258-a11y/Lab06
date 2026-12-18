@@ -8,4 +8,4 @@
 |2.1|Quét source|Đường dẫn tương đối|Hai tool stdio|TS, MCP 2|Có vị trí lỗi, che giá trị, chặn traversal|
 |2.2|QA giới hạn|Feed local và kết quả scan|Snapshot, đề xuất, quyết định|2.1, AI SDK|Đạt trần thì dừng, từ chối không ghi, đóng trình duyệt|
 |3.1|Tái lập kiểm thử|Lockfile và suite|CI|0.1–2.2|Cài sạch và chạy đủ từng gate|
-|3.2|Bảo vệ|Diff, kết quả, nguồn|So sánh và hỏi đáp|3.1|Ít nhất 20 câu bám code, tách số liệu chưa chứng minh|
+|3.2|Năng lực nghề nghiệp|Mã nguồn và khảo sát|Phân tích kỹ năng|3.1|Đối chiếu sáu cặp khái niệm và ghi rõ số liệu chưa xác minh|

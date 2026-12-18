@@ -6,4 +6,4 @@
 5. **2.1** Xác định root → chặn link và đường dẫn lạ → đọc ignore → quét mẫu và JSX → đóng gói structuredContent → gọi stdio với fixture.
 6. **2.2** Giới hạn origin → đọc snapshot và console → phân tích finding → trình thay đổi → từ chối mặc định → kiểm tra lại → thử vòng lặp đến trần.
 7. **3.1** Cài sạch → chạy từng gate → cấu hình workflow → đối chiếu SHA và trạng thái run.
-8. **3.2** Đối chiếu khảo sát với mẫu đo → lập sáu so sánh → hỏi đáp bằng ví dụ trong repo → kiểm kê bằng chứng.
+8. **3.2** Đối chiếu khảo sát với mẫu đo → lập sáu so sánh → liên hệ với mã nguồn.

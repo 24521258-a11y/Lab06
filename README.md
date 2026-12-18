@@ -1,5 +1,5 @@
 # Lab06 · 24521258 · UIT
-Bảng tin phân tích trận đấu giả lập. Phạm vi gồm tám Exercise và ba Sprint trên các nhánh kế thừa. Xem [WBS](WBS.md), [audit đề](ASSIGNMENT_AUDIT.md) và [nhật ký](EXECUTION_LOG.md).
+Bảng tin phân tích trận đấu giả lập. Phạm vi gồm tám Exercise và ba Sprint trên các nhánh kế thừa. Xem [WBS](WBS.md) và [audit đề](ASSIGNMENT_AUDIT.md).
 
 ## Chạy demo trên macOS arm64
 Dùng Terminal native (uname -m hiện arm64), cài Node.js 24 LTS arm64 kèm npm. Từ thư mục cha chạy
@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Mở http://127.0.0.1:5173. Không cần .env cho demo. Trên terminal thứ hai tại root chạy
+Mở http://127.0.0.1:5173. Không cần .env cho demo. Dừng server dev bằng Ctrl+C trước khi chạy kiểm thử ở thư mục gốc.
 
 ```sh
 npx playwright install --no-shell chromium
@@ -41,8 +41,6 @@ Chỉ dùng URI chuẩn mongodb:// với danh sách host tin cậy, ví dụ mon
 |[ex-2.1](https://github.com/24521258-a11y/Lab06/tree/ex-2.1)|[MCP v2](docs/ex-2.1.md)|
 |[ex-2.2](https://github.com/24521258-a11y/Lab06/tree/ex-2.2)|[Sprint 3, QA giới hạn](docs/ex-2.2.md)|
 |[ex-3.1](https://github.com/24521258-a11y/Lab06/tree/ex-3.1)|[GitHub Actions](docs/ex-3.1.md)|
-|[ex-3.2](https://github.com/24521258-a11y/Lab06/tree/ex-3.2)|[Năng lực nghề nghiệp](docs/ex-3.2.md) và [33 câu bảo vệ](docs/DEFENSE_QA.md)|
+|[ex-3.2](https://github.com/24521258-a11y/Lab06/tree/ex-3.2)|[Năng lực nghề nghiệp](docs/ex-3.2.md)|
 
-Xem [ảnh thật và output kiểm thử](docs/screenshots/), [lỗi AI](AI_FAILURE_AUDIT.md), [phân rã nhiệm vụ](TASK_DECOMPOSITION.md) và [tệp cần thiết](GO_PRODUCT_FILES.md). Dùng SHOTS=1 npx playwright test để chụp lại ảnh UI. Tắt server dev trước khi chạy E2E. Thiết lập live có thể thay đổi nội dung trang, nên chạy test từ clone sạch không có .env.
-
-[Báo cáo tổng hợp tám Exercise và minh chứng](docs/REPORT.md)
+Xem [lỗi AI](AI_FAILURE_AUDIT.md), [phân rã nhiệm vụ](TASK_DECOMPOSITION.md) và [tệp cần thiết](GO_PRODUCT_FILES.md). Thiết lập live có thể thay đổi nội dung trang, nên chạy test từ clone sạch không có .env.

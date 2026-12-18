@@ -13,7 +13,7 @@
 |Accessibility|Dùng dialog, label, button, focus-visible và aria-pressed. Kiểm tra bàn phím cùng cây ARIA, cần thêm rà soát thủ công.|
 |Observability|Nếu triển khai thật, theo dõi lỗi theo giai đoạn ký, PUT, tạo bài, p95 latency và tỷ lệ timeout. Gắn request ID, loại token và URL ký khỏi log. LCP phản ánh tải nội dung chính, INP phản hồi tương tác, CLS độ dịch chuyển bố cục. Không tích hợp RUM vào bài.|
 
-## Sáu so sánh để bảo vệ
+## Sáu cặp khái niệm
 |Cặp|Khác biệt có thể kiểm tra|
 |---|---|
 |Vibe Coding và Verified Engineering|Thấy giao diện chạy có thể bỏ qua lỗi 503. Quy trình kiểm chứng ép PUT thất bại rồi kiểm tra không có thông báo thành công và nút được bật lại.|
@@ -29,5 +29,3 @@
 - [GitHub, tháng 1/2026](https://github.blog/ai-and-ml/llms/why-ai-is-pushing-developers-toward-typed-languages/) dẫn Octoverse **2025** về TypeScript lên đầu từ tháng 8/2025. Không đủ căn cứ gán thứ hạng cho báo cáo 2026 hoặc suy ra mọi dự án đều dùng strict.
 - [Stanford Digital Economy Lab, tháng 8/2026](https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf) mô tả mức việc làm của nhóm 22–25 trong các nghề phơi nhiễm AI thấp hơn 19% so với kịch bản theo kịp nhóm ít phơi nhiễm. Đây là khoảng cách tương đối trong dữ liệu quan sát. Không thể diễn giải thành mức giảm tuyệt đối số lượt tuyển mới riêng ngành phần mềm hoặc nguyên nhân chắc chắn do AI.
 - [DORA, tháng 3/2026](https://dora.dev/insights/balancing-ai-tensions/) thảo luận chi phí kiểm chứng và dẫn kết quả 2025 về mối liên hệ giữa việc dùng AI, thông lượng và bất ổn. Chưa xác nhận cách dẫn “DORA 2026 ROI Report” ở trang 46 hay con số nhân quả. Không dùng số PR AI trên trang 3 để ước lượng năng suất.
-
-Kết quả bài lý thuyết gồm đối chiếu nguồn, sáu cặp so sánh và [33 câu hỏi](DEFENSE_QA.md). Có thể kiểm tra từ commit và các bài test, không quy đổi thành cam kết việc làm.

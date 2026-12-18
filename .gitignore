@@ -12,3 +12,4 @@ test-results/
 .DS_Store
 .playwright-mcp/
 qa-review.diff
+docs/screenshots/
