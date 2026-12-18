@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#6556d9"/><stop offset=".55" stop-color="#ffa596"/><stop offset="1" stop-color="#ffd49b"/></linearGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" stroke="white" opacity=".12" fill="none"/></pattern>
+<path id="fir" d="M0 0l-10 30h5l-11 24h8l-12 25h16v16h8V79h16L8 54h8L5 30h5Z"/>
+</defs>
+<path fill="url(#sky)" d="M0 0H800V360H0z"/>
+<circle cx="548" cy="145" r="78" fill="#ffe7ac"/>
+<path fill="#fff0c4" opacity=".5" d="M0 122l175-8 60 8h100l-100 7H0M640 90l160-10v10M400 144l300-5-154 10"/>
+<path fill="#9c70c7" d="M0 196l134-58 42 12 70-40 120 70 41-10 89 42 157-91 44 34 103-51v256H0"/>
+<path fill="#624ab4" d="M0 114l117 91 65 15 90-58 93 62 47-14 125 38 263-99v211H0"/>
+<path fill="#373281" d="M0 167l235 73 190 46 204-87 171-26v187H0"/>
+<g fill="#242459"><path d="M0 226l120 17 284 109 226-91 170-28v127H0"/><use href="#fir" x="115" y="162"/><use href="#fir" x="151" y="189"/><use href="#fir" x="692" y="166"/><use href="#fir" x="664" y="189"/><use href="#fir" transform="translate(730 100) scale(1.7)"/></g>
+<path fill="url(#grid)" d="M0 0H800V360H0z"/>
+<g fill="none" stroke="white" stroke-width="2"><path d="M48 302H28v-20M752 302h20v-20M48 28H28v20M752 28h20v20"/><path d="M195 276Q365 110 588 212" stroke-dasharray="6 6"/><circle cx="588" cy="212" r="14"/><circle cx="195" cy="276" r="6" fill="white"/></g>
+<circle cx="588" cy="212" r="6" fill="#aeffde"/><text x="50" y="56" fill="white" font-family="monospace" font-size="16" letter-spacing="2">MAP 01 / RIDGE</text>
+</svg>

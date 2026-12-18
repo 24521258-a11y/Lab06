@@ -1,3 +1,4 @@
+import { Feed } from "./components/Feed";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { FastForward } from "lucide-react";
@@ -19,7 +20,7 @@ createRoot(root).render(
       </nav>
     </header>
     <main>
-      <h1>Nhật ký thi đấu</h1>
+      <Feed />
     </main>
   </StrictMode>,
 );
