@@ -10,6 +10,8 @@
     "test": "vitest run tests/unit"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1193.0",
+    "@aws-sdk/s3-request-presigner": "^3.1193.0",
     "@firebase/app": "^0.16.8",
     "@firebase/auth": "^1.13.13",
     "lucide-react": "^1.94.0",

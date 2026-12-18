@@ -5,3 +5,4 @@
 - 0.1 Cài đặt đầu gặp ETARGET do cache cũ (source-map-js, @oxc-project/types). Lần tiếp thiếu native binding của Rolldown khi khởi động Vitest. Làm mới metadata qua npm view, sinh lại lock sạch, nâng ESLint 10 và kiểm tra mục darwin-arm64 cùng linux-x64-gnu. Đây là sự cố môi trường, không tính là hallucination.
 - 0.1 Typecheck, ESLint, Vitest, build và Playwright đã chạy. Xem docs/ex-0.1.md.
 - 0.2 Typecheck, ESLint, Vitest, build và Playwright đã chạy. Xem docs/ex-0.2.md.
+- 1.1 Typecheck, ESLint, Vitest, build và Playwright đã chạy. Xem docs/ex-1.1.md.
