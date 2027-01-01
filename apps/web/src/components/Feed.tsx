@@ -73,15 +73,13 @@ export function StoriesStrip() {
         {stories.map(({ title, time, icon: Icon }, i) => (
           <button
             key={time}
-            aria-label={`${time} · ${title}`}
             type="button"
             aria-pressed={index === i}
             onClick={() => select(i)}
           >
             <Icon />
             <span>
-              <small>{time}</small>
-              <b>{title}</b>
+              <small>{time}</small> <b>{title}</b>
             </span>
           </button>
         ))}

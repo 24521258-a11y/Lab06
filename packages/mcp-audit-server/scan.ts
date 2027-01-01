@@ -131,13 +131,23 @@ export async function scan(
           const label = ["aria-label", "aria-labelledby"].some((key) =>
             attrs.get(key)?.replace(/["'{}\s]/g, ""),
           );
-          const textChild =
-            ts.isJsxElement(node) &&
-            node.children.some((c) =>
-              ts.isJsxText(c)
-                ? c.text.trim()
-                : ts.isJsxExpression(c) && c.expression,
+          function named(c: ts.JsxChild): boolean {
+            if (ts.isJsxText(c)) return Boolean(c.text.trim());
+            if (ts.isJsxExpression(c))
+              return (
+                !!c.expression &&
+                (!ts.isStringLiteral(c.expression) ||
+                  !!c.expression.text.trim())
+              );
+            if (!ts.isJsxElement(c)) return false;
+            return (
+              !c.openingElement.attributes.properties.some(
+                (a) =>
+                  ts.isJsxAttribute(a) && a.name.getText(src) === "aria-hidden",
+              ) && c.children.some(named)
             );
+          }
+          const textChild = ts.isJsxElement(node) && node.children.some(named);
           if (!label && !textChild) add(line, "missing-name");
           if (
             /toggle|like|verify|thích/i.test(node.getText(src)) &&

@@ -38,3 +38,12 @@ Kết quả F03 đạt trong suite 29 Vitest.
 - Yêu cầu HW2 trang 20 về phê duyệt. Bản đầu đọc thẳng r.structuredContent?.status từ MCP.
 - npm run typecheck báo TS2339 ở agent/homework.ts vì phản hồi chưa có kiểu xác nhận. Chạy được nhánh từ chối chưa đủ để kết luận nhánh lưu là đúng.
 - Dùng Zod xác nhận status bằng saved. tests/unit/homework.test.ts kiểm tra diff bằng git apply --check, cấp quyền đúng một lần qua hàm ghi trong bộ nhớ và thử gọi MCP trực tiếp không có quyền. Không tự phê duyệt thay người dùng.
+
+## F07 · HW3 · Cấu hình quan sát
+- Trang 32 yêu cầu Sentry và Web Vitals. Bản đầu truyền sendDefaultPii vào Sentry.init. TypeScript báo TS2353 trong observability.ts trên @sentry/react 11.30.0.
+- Dùng dataCollection để tắt thu thập thông tin người dùng, cookie, header và tham số URL. Tích hợp chỉ khởi động khi build có DSN. CLS không dùng đơn vị thời gian.
+- npm run typecheck và build đã qua. Đọc các mốc lab06:LCP, lab06:INP và lab06:CLS bằng Performance API trên preview. Chưa kiểm tra đầu nhận Sentry cloud.
+
+## F08 · HW3 · Tên nút carousel
+- Khi đo trang chủ, Lighthouse đạt 100 nhưng mục label-content-name-mismatch vẫn liệt kê bốn nút. aria-label do F05 thêm vào ghép giờ và tên theo cách khác chữ trên màn hình. Bỏ dấu ngăn cách vẫn còn cảnh báo.
+- Dùng chính chữ hiển thị làm tên, sửa scanner duyệt qua JSX con. Kiểm tra lại Lighthouse, npm run scan và hai chiều bàn phím trong feed.spec.ts. Điểm tổng không thay thế việc xem từng mục.
