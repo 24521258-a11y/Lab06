@@ -10,3 +10,4 @@
 
 ## Homework
 1. **HW1** Đọc mốc → đăng ký trên emulator → kiểm tra ảnh → xin chữ ký → theo dõi PUT → chờ POST → so khớp hai tab và tải lại. Kiểm tra cả nhánh lỗi.
+2. **HW2** Quét AST và .env → mở preview local → đọc cây truy cập → đếm lỗi → đề xuất diff cho fixture → chờ người duyệt → kiểm tra không ghi ngoài quyền.

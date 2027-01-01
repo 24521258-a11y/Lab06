@@ -33,3 +33,8 @@ Kết quả F03 đạt trong suite 29 Vitest.
 - Yêu cầu “tự chạy hẳn lên local”. Bản đầu dùng chuỗi demo-only ở apiKey và đặt tên mốc trong span con.
 - npm run scan báo credential-risk ở auth.ts và missing-name ở Feed.tsx. Đây là mã giả cho emulator và giới hạn của bộ quét JSX tĩnh. Không phải bằng chứng lộ khóa hoặc thiếu tên trong trình duyệt.
 - Dùng định danh demo của môi trường thử và thêm tên truy cập gồm cả giờ lẫn tiêu đề. Kiểm tra lại bằng npm run scan và bài test carousel trong feed.spec.ts.
+
+## F06 · HW2 · Xác nhận kết quả ghi
+- Yêu cầu HW2 trang 20 về phê duyệt. Bản đầu đọc thẳng r.structuredContent?.status từ MCP.
+- npm run typecheck báo TS2339 ở agent/homework.ts vì phản hồi chưa có kiểu xác nhận. Chạy được nhánh từ chối chưa đủ để kết luận nhánh lưu là đúng.
+- Dùng Zod xác nhận status bằng saved. tests/unit/homework.test.ts kiểm tra diff bằng git apply --check, cấp quyền đúng một lần qua hàm ghi trong bộ nhớ và thử gọi MCP trực tiếp không có quyền. Không tự phê duyệt thay người dùng.

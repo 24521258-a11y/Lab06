@@ -12,7 +12,9 @@
     "mcp": "tsx packages/mcp-audit-server/index.ts",
     "scan": "tsx packages/mcp-audit-server/check.ts",
     "preview": "vite preview apps/web --host 127.0.0.1 --port 4173 --strictPort",
-    "qa": "tsx agent/run.ts"
+    "qa": "tsx agent/run.ts",
+    "hw:mcp": "tsx packages/mcp-audit-server/homework.ts",
+    "hw:qa": "tsx agent/homework.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1193.0",

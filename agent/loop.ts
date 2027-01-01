@@ -25,7 +25,7 @@ export function reviewer(model: LanguageModel, read: () => Promise<unknown>) {
   });
 }
 // Deterministic provider adapter. Repeated tool calls exercise the real SDK loop.
-export function scripted(repeat = false) {
+export function scripted(repeat = false, sequence?: string[]) {
   let count = 0;
   return new MockLanguageModelV3({
     doGenerate: async () => {
@@ -35,7 +35,9 @@ export function scripted(repeat = false) {
           {
             type: "tool-call",
             toolCallId: "call" + count,
-            toolName: repeat || count === 1 ? "inspect" : "saveProposal",
+            toolName:
+              sequence?.[count - 1] ??
+              (repeat || count === 1 ? "inspect" : "saveProposal"),
             input: "{}",
           },
         ],

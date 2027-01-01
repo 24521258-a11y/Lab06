@@ -1,3 +1,4 @@
+import { literalLines } from "./secrets";
 import { lstat, readFile, readdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
@@ -18,7 +19,11 @@ export const output = z.object({
 export const names = ["check_env_leaks", "audit_wcag_buttons"] as const;
 
 // Enumerate from a fixed root. User input is only compared to existing names.
-export async function scan(name: (typeof names)[number], target?: string) {
+export async function scan(
+  name: (typeof names)[number],
+  target?: string,
+  includeEnv = false,
+) {
   const findings: z.infer<typeof output>["findings"] = [];
   const files: string[] = [],
     envs = [".env", ".env.local", "apps/web/.env.production"];
@@ -34,13 +39,19 @@ export async function scan(name: (typeof names)[number], target?: string) {
       if (item.isSymbolicLink()) continue;
       if (
         item.isDirectory() &&
-        (dir || ["apps", "packages", "agent", "tests"].includes(f)) &&
+        (dir ||
+          ["apps", "packages", "agent", "tests", "config", ".github"].includes(
+            f,
+          )) &&
         !["node_modules", "dist", "coverage"].includes(item.name)
       )
         await walk(f);
       if (
         item.isFile() &&
         (f === ".env.example" ||
+          (includeEnv &&
+            (/^\.env($|\.)/.test(item.name) ||
+              (/\.(json|ya?ml)$/.test(f) && !f.endsWith("lock.json")))) ||
           /\.[cm]?[jt]sx?$/.test(f) ||
           (target && /^tests\/fixtures\/[\w-]+\.fixture$/.test(f))) &&
         (!target || f === target)
@@ -76,8 +87,15 @@ export async function scan(name: (typeof names)[number], target?: string) {
     const add = (line: number, rule: string) =>
       findings.push({ file, line, rule });
     if (name === names[0]) {
+      const env = /(^|\/)\.env($|\.)/.test(file);
+      const lines = env ? new Set<number>() : literalLines(file, text);
       text.split("\n").forEach((s, i) => {
         if (
+          lines.has(i + 1) ||
+          (env &&
+            /^\s*(?:export\s+)?[\w-]*(?:key|secret|token|password|uri|dsn)\s*=\s*[^#\s]/i.test(
+              s,
+            )) ||
           /(?:^|[^a-z0-9-])(?:api[_-]?key|secret(?:accesskey)?|token|password|private[_-]?key)["']?\s*[:=]\s*["'`][^"'`]{8,}["'`]|-----BEGIN (?:RSA )?PRIVATE KEY-----|AKIA[A-Z0-9]{16}|gh[pousr]_[a-zA-Z0-9]{30,}|VITE_\w*(?:SECRET|PRIVATE|PASSWORD)/i.test(
             s,
           )

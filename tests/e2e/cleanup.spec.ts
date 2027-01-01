@@ -8,8 +8,14 @@ test("finds unnamed button and closes on exception", async () => {
         closed = true;
       });
       const page = ctx.pages()[0];
-      await page.setContent("<button></button>");
-      expect((await inspect(page)).unnamed).toBe(1);
+      await page.setContent(
+        "<h1>Feed</h1><h3>Post</h3><input><button></button>",
+      );
+      expect(await inspect(page)).toMatchObject({
+        unnamed: 1,
+        missingLabels: 1,
+        headings: 1,
+      });
       throw Error("fixture failure");
     }),
   ).rejects.toThrow("fixture failure");

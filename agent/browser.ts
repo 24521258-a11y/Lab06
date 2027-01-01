@@ -14,7 +14,32 @@ export async function inspect(page: Page) {
   const unnamed = await page
     .getByRole("button", { name: "", exact: true })
     .count();
-  return { snapshot, unnamed };
+  const controls = [
+    "textbox",
+    "combobox",
+    "checkbox",
+    "radio",
+    "spinbutton",
+    "searchbox",
+  ] as const;
+  const missingLabels = (
+    await Promise.all(
+      controls.map((role) =>
+        page.getByRole(role, { name: "", exact: true }).count(),
+      ),
+    )
+  ).reduce((a, b) => a + b, 0);
+  const levels = await page
+    .getByRole("heading")
+    .evaluateAll((nodes) =>
+      nodes.map((el) =>
+        Number(el.getAttribute("aria-level") ?? el.tagName.slice(1)),
+      ),
+    );
+  const headings =
+    Number(levels.filter((n) => n === 1).length !== 1) +
+    levels.filter((n, i) => !n || n > (levels[i - 1] ?? 0) + 1).length;
+  return { snapshot, unnamed, missingLabels, headings };
 }
 export async function withBrowser<T>(
   fn: (ctx: BrowserContext, dir: string) => Promise<T>,
@@ -103,30 +128,7 @@ async function bridge(endpoint: string, devtools: boolean) {
 export async function browserAudit(url = home) {
   if (!allowed(url)) throw Error("Origin denied");
   return withBrowser(async (ctx, dir) => {
-    await ctx.routeWebSocket("**/*", (ws) => ws.close());
-    await ctx.route("**/*", async (route) => {
-      const req = route.request(),
-        u = new URL(req.url());
-      if (
-        u.origin !== new URL(home).origin ||
-        req.method() !== "GET" ||
-        (req.isNavigationRequest() && !allowed(req.url())) ||
-        u.pathname.startsWith("/api/")
-      )
-        return route.abort();
-      const res = await route.fetch({ maxRedirects: 0, timeout: 8000 });
-      if (res.status() >= 300 && res.status() < 400) return route.abort();
-      return route.fulfill({ response: res });
-    });
-    const page = ctx.pages()[0];
-    let errors = 0;
-    page.on("console", (m) => {
-      if (m.type() === "error") errors++;
-    });
-    page.on("pageerror", () => errors++);
-    await page.goto(url);
-    await page.getByRole("article").first().waitFor({ timeout: 10000 });
-    const result = await inspect(page);
+    const { result, errors } = await readPage(ctx, url);
     const port = Number(
       (await readFile(join(dir, "DevToolsActivePort"), "utf8")).split("\n")[0],
     );
@@ -136,5 +138,62 @@ export async function browserAudit(url = home) {
     const playwright = await bridge(endpoint, false);
     const devtools = await bridge(endpoint, true);
     return { ...result, errors, playwright, devtools };
+  });
+}
+
+async function readPage(ctx: BrowserContext, url: string) {
+  await ctx.routeWebSocket("**/*", (ws) => ws.close());
+  await ctx.route("**/*", async (route) => {
+    const req = route.request(),
+      u = new URL(req.url());
+    if (
+      u.origin !== new URL(home).origin ||
+      req.method() !== "GET" ||
+      (req.isNavigationRequest() && req.url() !== url) ||
+      u.pathname.startsWith("/api/")
+    )
+      return route.abort();
+    const res = await route.fetch({ maxRedirects: 0, timeout: 8000 });
+    if (res.status() >= 300 && res.status() < 400) return route.abort();
+    return route.fulfill({ response: res });
+  });
+  const page = ctx.pages()[0];
+  let errors = 0;
+  page.on("console", (m) => {
+    if (m.type() === "error") errors++;
+  });
+  page.on("pageerror", () => errors++);
+  const response = await page.goto(url, { timeout: 12000 });
+  if (!response?.ok() || page.url() !== url) throw Error("Preview failed");
+  await page
+    .getByRole("heading", { level: 1 })
+    .first()
+    .waitFor({ timeout: 10000 });
+  const result = await inspect(page);
+
+  return { result, errors };
+}
+export const routes = [home, home + "?view=table"] as const;
+export async function routeAudit(url: (typeof routes)[number]) {
+  if (!routes.includes(url)) throw Error("Origin denied");
+  return withBrowser(async (ctx) => {
+    const {
+      result: { snapshot, unnamed, headings, missingLabels },
+      errors,
+    } = await readPage(ctx, url);
+    const violations = [
+      ["button-name", unnamed],
+      ["form-label", missingLabels],
+      ["heading-order", headings],
+    ]
+      .filter(([, count]) => count)
+      .map(([rule, count]) => ({ rule, count }));
+    return {
+      url,
+      ariaLines: snapshot.split("\n").length,
+      errors,
+      violationCount: unnamed + headings + missingLabels,
+      violations,
+    };
   });
 }
