@@ -1,8 +1,10 @@
 import { auth } from "../lib/auth";
 import { Sign } from "../../../../packages/shared/media";
 import { publish } from "../lib/upload";
-import { useState, useId } from "react";
+import { useState, useId, useEffect } from "react";
 import {
+  ChevronLeft,
+  ChevronRight,
   Heart,
   CheckCheck,
   Share2,
@@ -20,7 +22,7 @@ const demo: Post[] = ["Đội Lam", "Đội Cam"].map((username, i) => ({
   username,
   authorUid: "player-" + i,
   createdAt: "2026-12-18T0" + (6 - i) + ":12:00Z",
-  mediaUrl: new URL("/ridge.svg", location.href).href,
+  mediaUrl: new URL(import.meta.env.BASE_URL + "ridge.svg", location.href).href,
   caption: i
     ? "Góc nhìn thứ hai từ khu vực tháp quan sát."
     : "Phút 12:40 · Đội Lam đổi hướng qua sườn núi phía đông, ngay trước khi vòng bo thu hẹp.",
@@ -29,25 +31,72 @@ export interface StoryProps {
   title: string;
   time: string;
   icon: typeof Flag;
+  note: string;
 }
 const stories: StoryProps[] = [
-  { title: "Vào trận", time: "00:00", icon: Flag },
-  { title: "Chọn vị trí", time: "03:15", icon: Map },
-  { title: "Giao tranh", time: "08:02", icon: Crosshair },
-  { title: "Thu vòng bo", time: "12:40", icon: Timer },
+  {
+    title: "Vào trận",
+    time: "00:00",
+    icon: Flag,
+    note: "Hai đội xuất phát tại hai đầu bản đồ Ridge.",
+  },
+  {
+    title: "Chọn vị trí",
+    time: "03:15",
+    icon: Map,
+    note: "Đội Cam giữ tháp quan sát ở phía tây.",
+  },
+  {
+    title: "Giao tranh",
+    time: "08:02",
+    icon: Crosshair,
+    note: "Hai đội gặp nhau ở chân cầu phía bắc.",
+  },
+  {
+    title: "Thu vòng bo",
+    time: "12:40",
+    icon: Timer,
+    note: "Đội Lam đổi hướng sang sườn núi phía đông.",
+  },
 ];
 export function StoriesStrip() {
+  const [index, select] = useState(0);
+  function step(n: number) {
+    select((i) => (i + n + stories.length) % stories.length);
+  }
   return (
-    <section aria-label="Mốc trận đấu minh họa" className="stories">
-      {stories.map(({ title, time, icon: Icon }) => (
-        <div key={time}>
-          <Icon />
-          <div>
-            <small>{time}</small>
-            <b>{title}</b>
-          </div>
-        </div>
-      ))}
+    <section
+      aria-label="Mốc trận đấu minh họa"
+      aria-roledescription="băng chuyền"
+    >
+      <div className="stories">
+        {stories.map(({ title, time, icon: Icon }, i) => (
+          <button
+            key={time}
+            aria-label={`${time} · ${title}`}
+            type="button"
+            aria-pressed={index === i}
+            onClick={() => select(i)}
+          >
+            <Icon />
+            <span>
+              <small>{time}</small>
+              <b>{title}</b>
+            </span>
+          </button>
+        ))}
+      </div>
+      <div className="story-reader">
+        <button aria-label="Mốc trước" onClick={() => step(-1)}>
+          <ChevronLeft />
+        </button>
+        <p aria-live="polite">
+          {stories[index].time} · {stories[index].note}
+        </p>
+        <button aria-label="Mốc sau" onClick={() => step(1)}>
+          <ChevronRight />
+        </button>
+      </div>
     </section>
   );
 }
@@ -139,7 +188,33 @@ export function PostStream({ posts }: { posts: Post[] }) {
     </section>
   );
 }
-export function EvidenceUploadForm({ insert }: { insert: (p: Post) => void }) {
+type Pending = { file: File; caption: string; id?: string; percent: number };
+function PendingCard({ item }: { item: Pending }) {
+  const [src, setSrc] = useState("");
+  useEffect(() => {
+    const url = URL.createObjectURL(item.file);
+    setSrc(url);
+    return () => URL.revokeObjectURL(url);
+  }, [item.file]);
+  return (
+    <article aria-label="Đang đăng" aria-busy="true">
+      <b>
+        {item.percent === 100
+          ? "Đang xác nhận bài đăng"
+          : "Đang tải ảnh · " + item.percent + "%"}
+      </b>
+      <p>{item.caption}</p>
+      {src && <img src={src} alt={item.caption} />}
+    </article>
+  );
+}
+export function EvidenceUploadForm({
+  insert,
+  preview,
+}: {
+  insert: (p: Post) => void;
+  preview: (p: Pending | null) => void;
+}) {
   const id = useId();
   const [busy, setBusy] = useState(false);
   const [filename, name] = useState("");
@@ -167,6 +242,8 @@ export function EvidenceUploadForm({ insert }: { insert: (p: Post) => void }) {
           if (!live || !auth)
             return say("Demo · Chưa kết nối dịch vụ đăng bài.");
           if (!auth.currentUser) return say("Vui lòng đăng nhập.");
+          const draft: Pending = { file, caption, percent: 0 };
+          preview(draft);
           setBusy(true);
           report(0);
           say("");
@@ -175,7 +252,15 @@ export function EvidenceUploadForm({ insert }: { insert: (p: Post) => void }) {
               await auth.currentUser.getIdToken(),
               file,
               caption,
-              report,
+              (percent) => {
+                report(percent);
+                preview({ ...draft, percent });
+              },
+              undefined,
+              (id) => {
+                draft.id = id;
+                preview({ ...draft });
+              },
             );
             insert(post);
             form.reset();
@@ -187,6 +272,7 @@ export function EvidenceUploadForm({ insert }: { insert: (p: Post) => void }) {
               "Chưa xác nhận được bài đăng. Kiểm tra bảng tin trước khi thử lại.",
             );
           } finally {
+            preview(null);
             setBusy(false);
           }
         }}
@@ -228,6 +314,7 @@ export function EvidenceUploadForm({ insert }: { insert: (p: Post) => void }) {
   );
 }
 export function Feed() {
+  const [pending, setPending] = useState<Pending | null>(null);
   const { posts, error, insert } = useSocialFeed(demo);
   return (
     <>
@@ -239,8 +326,16 @@ export function Feed() {
       <StoriesStrip />
       {error && <p role="alert">{error}</p>}
       <div className="layout">
-        <PostStream posts={posts} />
-        <EvidenceUploadForm insert={insert} />
+        <div>
+          {pending && !posts.some((p) => p._id === pending.id) && (
+            <PendingCard item={pending} />
+          )}
+          {live && !pending && !posts.length && !error && (
+            <p>Chưa có bài đăng.</p>
+          )}
+          <PostStream posts={posts} />
+        </div>
+        <EvidenceUploadForm insert={insert} preview={setPending} />
       </div>
     </>
   );

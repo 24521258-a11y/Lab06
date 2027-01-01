@@ -27,3 +27,15 @@ test("keyboard, sharing and narrow screens", async ({ page, context }) => {
   );
   expect(issues).toEqual([]);
 });
+test("stories cycle in both directions using keyboard", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Mốc trước" }).press("Enter");
+  await expect(
+    page.getByRole("button", { name: /Thu vòng bo/ }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "Mốc sau" }).press("Space");
+  await expect(page.getByRole("button", { name: /Vào trận/ })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+});

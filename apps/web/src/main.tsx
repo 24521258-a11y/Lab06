@@ -1,3 +1,4 @@
+import { localLab } from "./lib/mode";
 import { Feed } from "./components/Feed";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
@@ -15,7 +16,7 @@ createRoot(root).render(
           <FastForward fill="currentColor" />
           Replay
         </strong>
-        {!auth && <span>DEMO</span>}
+        {localLab ? <span>LOCAL</span> : !auth && <span>DEMO</span>}
         <Account />
       </nav>
     </header>

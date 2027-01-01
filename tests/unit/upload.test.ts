@@ -39,3 +39,15 @@ it.each(["sign", "upload", "post", "success"])(
     );
   },
 );
+it("rejects arbitrary insecure upload targets", async () => {
+  const { Signed } = await import("../../packages/shared/media");
+  for (const uploadUrl of [
+    "http://example.org/put",
+    "http://127.0.0.1:9060/lab06/evidence/test",
+    "https://user@example.org/put",
+  ]) {
+    expect(
+      Signed.safeParse({ uploadId: crypto.randomUUID(), uploadUrl }).success,
+    ).toBe(false);
+  }
+});

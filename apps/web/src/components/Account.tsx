@@ -7,6 +7,7 @@ import {
   type User,
 } from "@firebase/auth";
 import { X, LogIn } from "lucide-react";
+import { localLab } from "../lib/mode";
 import { auth } from "../lib/auth";
 import { credentials, registration } from "../lib/schema";
 
@@ -80,6 +81,7 @@ export function Account() {
         aria-labelledby={id}
         onClose={() => {
           setNotice("");
+          setRegister(false);
           dialog.current?.querySelector("form")?.reset();
         }}
       >
@@ -91,6 +93,7 @@ export function Account() {
           <X />
         </button>
         <h2 id={id}>{register ? "Đăng ký" : "Đăng nhập"}</h2>
+        {localLab && <p>Firebase Auth Emulator · Dùng tài khoản thử.</p>}
         {!auth && <p>Demo · Chỉ kiểm tra biểu mẫu. Dùng dữ liệu giả.</p>}
         <form onSubmit={submit} noValidate>
           <label htmlFor={id + "e"}>Email</label>

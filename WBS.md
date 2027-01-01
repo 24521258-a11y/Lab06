@@ -9,3 +9,4 @@
 |2.2|QA giới hạn|Feed local và kết quả scan|Snapshot, đề xuất, quyết định|2.1, AI SDK|Đạt trần thì dừng, từ chối không ghi, đóng trình duyệt|
 |3.1|Tái lập kiểm thử|Lockfile và suite|CI|0.1–2.2|Cài sạch và chạy đủ từng gate|
 |3.2|Năng lực nghề nghiệp|Mã nguồn và khảo sát|Phân tích kỹ năng|3.1|Đối chiếu sáu cặp khái niệm và ghi rõ số liệu chưa xác minh|
+|HW1|Bảng tin trận đấu|Mốc thời gian, tài khoản và ảnh|Carousel và bài đăng|1.1–1.2|Đăng thật ở local, kiểm tra hai tab, khôi phục sau lỗi|

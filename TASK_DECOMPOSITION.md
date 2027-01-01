@@ -7,3 +7,6 @@
 6. **2.2** Giới hạn origin → đọc snapshot và console → phân tích finding → trình thay đổi → từ chối mặc định → kiểm tra lại → thử vòng lặp đến trần.
 7. **3.1** Cài sạch → chạy từng gate → cấu hình workflow → đối chiếu SHA và trạng thái run.
 8. **3.2** Đối chiếu khảo sát với mẫu đo → lập sáu so sánh → liên hệ với mã nguồn.
+
+## Homework
+1. **HW1** Đọc mốc → đăng ký trên emulator → kiểm tra ảnh → xin chữ ký → theo dõi PUT → chờ POST → so khớp hai tab và tải lại. Kiểm tra cả nhánh lỗi.

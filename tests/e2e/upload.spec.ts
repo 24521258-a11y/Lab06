@@ -40,8 +40,13 @@ test("SYNTHETIC TEST FIXTURE: failed storage PUT releases submit", async ({
       },
     }),
   );
+  let release!: () => void;
+  const wait = new Promise<void>((resolve) => {
+    release = resolve;
+  });
   let size = 0;
-  await page.route("https://example.org/put", (r) => {
+  await page.route("https://example.org/put", async (r) => {
+    await wait;
     size = r.request().postDataBuffer()?.length ?? 0;
     return r.fulfill({
       status: 503,
@@ -57,6 +62,11 @@ test("SYNTHETIC TEST FIXTURE: failed storage PUT releases submit", async ({
   await page.getByLabel("Chú thích").fill("test");
   const send = page.getByText("Đăng bài");
   await send.click();
+  const pending = page.getByRole("article", { name: "Đang đăng" });
+  await expect(pending).toBeVisible();
+  await expect(send).toBeDisabled();
+  release();
+  await expect(pending).toHaveCount(0);
   await expect(page.getByRole("alert")).toContainText("Chưa xác nhận");
   expect(size).toBe(3);
   await expect(send).toBeEnabled();

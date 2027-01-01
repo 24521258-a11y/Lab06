@@ -9,13 +9,26 @@ import { api } from "./app";
 import { storage, type Ticket } from "./storage";
 import { PostSchema } from "../../../packages/shared/post";
 
+const local = process.env.LAB_LOCAL === "true";
+if (
+  local &&
+  (process.env.NODE_ENV === "production" ||
+    process.env.FIREBASE_AUTH_EMULATOR_HOST !== "127.0.0.1:9099" ||
+    process.env.MONGO_URI !== "mongodb://127.0.0.1:27066/lab06" ||
+    process.env.S3_BUCKET !== "lab06")
+)
+  throw Error("Local services must use the isolated lab configuration");
+if (!local && process.env.FIREBASE_AUTH_EMULATOR_HOST)
+  throw Error("Refusing emulator tokens outside local mode");
 const required = z.string().trim().min(1);
 const env = z
   .object({
     MONGO_URI: required.refine(supportedUri),
     S3_BUCKET: required,
     AWS_REGION: required,
-    CDN_BASE_URL: z.url({ protocol: /^https$/ }),
+    CDN_BASE_URL: local
+      ? z.literal("http://127.0.0.1:9060")
+      : z.url({ protocol: /^https$/ }),
   })
   .parse(process.env);
 const cdn = new URL(env.CDN_BASE_URL);
@@ -38,9 +51,21 @@ const realtime = p.PUSHER_APP_ID
       timeout: 3000,
     })
   : null;
-const auth = getAuth(initializeApp());
+const auth = getAuth(
+  local ? initializeApp({ projectId: "demo-lab06" }) : initializeApp(),
+);
 const client = new S3Client({
   region: env.AWS_REGION,
+  ...(local
+    ? {
+        endpoint: cdn.origin,
+        forcePathStyle: true,
+        credentials: {
+          accessKeyId: required.parse(p.LAB_ACCESS_ID),
+          secretAccessKey: required.parse(p.LAB_STORAGE_KEY),
+        },
+      }
+    : {}),
   requestChecksumCalculation: "WHEN_REQUIRED",
 });
 const postSchema = new Schema(
@@ -70,7 +95,7 @@ function serialize(row: unknown) {
   return PostSchema.parse(JSON.parse(JSON.stringify(row)));
 }
 const app = api({
-  cdn: cdn.origin,
+  cdn: local ? cdn.origin + "/lab06" : cdn.origin,
   ...storage(client, env.S3_BUCKET),
   verify: async (token) => (await auth.verifyIdToken(token)).uid,
   save: (t) => Upload.create(t),

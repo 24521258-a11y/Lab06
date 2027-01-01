@@ -29,6 +29,7 @@ export async function publish(
   caption: string,
   report: Report,
   send = put,
+  onSigned?: (id: string) => void,
 ) {
   async function post(path: string, data: unknown) {
     const res = await fetch("/api/v2/" + path, {
@@ -45,6 +46,7 @@ export async function publish(
   }
   const meta = Sign.parse({ mimeType: file.type, size: file.size });
   const signed = Signed.parse(await post("media/sign", meta));
+  onSigned?.(signed.uploadId);
   await send(signed.uploadUrl, file, report);
   return PostSchema.parse(
     await post("posts", { uploadId: signed.uploadId, caption }),

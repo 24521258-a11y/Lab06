@@ -1,7 +1,8 @@
+import { localLab } from "../lib/mode";
 import { useEffect, useState } from "react";
 import Pusher from "pusher-js";
 import { PostSchema, type Post } from "../../../../packages/shared/post";
-export const live = import.meta.env.VITE_LIVE_FEED === "true";
+export const live = localLab || import.meta.env.VITE_LIVE_FEED === "true";
 export function merge(rows: Post[], raw: unknown, append = false) {
   const p = PostSchema.safeParse(raw);
   if (!p.success || rows.some((x) => x._id === p.data._id)) return rows;
@@ -40,6 +41,10 @@ export function useSocialFeed(sample: Post[]) {
     const controller = new AbortController();
     const key = import.meta.env.VITE_PUSHER_KEY,
       cluster = import.meta.env.VITE_PUSHER_CLUSTER;
+    const bus = localLab
+      ? new BroadcastChannel("lab06-local-posts")
+      : undefined;
+    if (bus) bus.onmessage = (event) => insert(event.data);
     const off =
       key && cluster
         ? listen(new Pusher(key, { cluster }), insert, () =>
@@ -59,8 +64,17 @@ export function useSocialFeed(sample: Post[]) {
       });
     return () => {
       controller.abort();
+      bus?.close();
       off?.();
     };
   }, []);
-  return { posts, error, insert };
+  function publishConfirmed(post: Post) {
+    insert(post);
+    if (localLab) {
+      const bus = new BroadcastChannel("lab06-local-posts");
+      bus.postMessage(post);
+      bus.close();
+    }
+  }
+  return { posts, error, insert: publishConfirmed };
 }

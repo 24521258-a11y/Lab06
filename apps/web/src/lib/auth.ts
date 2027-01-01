@@ -1,5 +1,6 @@
 import { initializeApp } from "@firebase/app";
-import { getAuth } from "@firebase/auth";
+import { localLab } from "./mode";
+import { getAuth, connectAuthEmulator } from "@firebase/auth";
 const env = import.meta.env;
 const config = {
   apiKey: env.VITE_FIREBASE_API_KEY,
@@ -7,6 +8,10 @@ const config = {
   authDomain: env.VITE_FIREBASE_AUTH_DOMAIN,
   appId: env.VITE_FIREBASE_APP_ID,
 };
-export const auth = Object.values(config).every(Boolean)
-  ? getAuth(initializeApp(config))
-  : null;
+export const auth = localLab
+  ? getAuth(initializeApp({ projectId: "demo-lab06", apiKey: "demo" }))
+  : Object.values(config).every(Boolean)
+    ? getAuth(initializeApp(config))
+    : null;
+if (localLab && auth)
+  connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true });

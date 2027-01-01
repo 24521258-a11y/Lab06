@@ -142,7 +142,7 @@ textarea {
   grid-template-columns: repeat(4, 1fr);
   margin-bottom: 26px;
 }
-.stories > div,
+.stories > button,
 .by,
 footer,
 .drop {
@@ -150,21 +150,21 @@ footer,
   align-items: center;
   gap: 14px;
 }
-.stories > div {
+.stories > button {
   padding: 16px 20px;
   border-radius: 16px;
   background: #e5e1ff;
   color: #403595;
 }
-.stories > div:nth-child(2) {
+.stories > button:nth-child(2) {
   background: #d6f3ed;
   color: #146454;
 }
-.stories > div:nth-child(3) {
+.stories > button:nth-child(3) {
   background: #ffdfd1;
   color: #923718;
 }
-.stories > div:last-child {
+.stories > button:last-child {
   background: #dbe9ff;
   color: #214c97;
 }
@@ -285,7 +285,7 @@ textarea {
     grid-template-columns: 1fr 1fr;
     gap: 10px;
   }
-  .stories > div {
+  .stories > button {
     padding: 10px;
     gap: 8px;
     font-size: 14px;
@@ -315,4 +315,42 @@ progress {
 }
 .drop b {
   max-width: 100%;
+}
+.stories {
+  margin-bottom: 12px;
+}
+.stories > button {
+  justify-content: flex-start;
+  text-align: left;
+  border: 2px solid transparent;
+}
+.stories > button[aria-pressed="true"] {
+  border-color: currentColor;
+}
+.story-reader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  color: #454c68;
+  font-size: 15px;
+}
+.story-reader button {
+  padding: 8px;
+}
+.layout > div {
+  min-width: 0;
+}
+@media (max-width: 480px) {
+  .stories > button {
+    padding: 8px;
+    font-size: 13px;
+  }
+  .stories svg {
+    width: 21px;
+  }
+  .story-reader {
+    font-size: 13px;
+  }
 }
